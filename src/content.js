@@ -1,7 +1,6 @@
 const ROW_LINK = 'a[data-testid="listitem-title-link"]';
 const TIMESTAMP = '[data-testid="timestamp-container"]';
 const META = '[class*="description__"], [class*="Description-module__container"]';
-const PULLS_PATH = /^\/[^/]+\/[^/]+\/pulls\/?$/;
 
 const template = document.createElement('template');
 template.innerHTML =
@@ -93,7 +92,6 @@ function showNotice(reason) {
 }
 
 function scan() {
-  if (!PULLS_PATH.test(location.pathname)) return;
   const jobs = collect();
   if (!jobs.length) return;
 
